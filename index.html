@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arabic harmful-content live demo</title>
-<meta name="description" content="Live demo of two TF-IDF and logistic regression classifiers for Arabic harmful content, one trained on harmful LLM prompts and one on offensive tweets. You type an Arabic sentence and see each model's harmful probability for the original text and for obfuscated, Arabizi, typo and diacritic versions. Plain ruled results table with probability bars.">
+<meta name="description" content="IS661 Track 6 demo: two TF-IDF + logistic regression classifiers for Arabic harmful content.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -49,7 +49,7 @@ td.p{width:38%}
 <body>
 <main>
 <h1>Arabic harmful-content detector: live demo</h1>
-<p class="lead">IS661 Track 6. Type an Arabic text and both TF-IDF + logistic regression models from the paper score it. Each text is also scored after obfuscation, Arabizi, typos and diacritics, with the same perturbation code and seeds as <code>src/demo.py</code>.</p>
+<p class="lead">IS661 Track 6. TF-IDF + logistic regression models from the paper, applied to the text and to its obfuscated, Arabizi, typo and diacritic versions.</p>
 
 <form id="f">
   <label for="txt">Arabic text</label>
@@ -64,8 +64,7 @@ td.p{width:38%}
 <section id="out" aria-live="polite"></section>
 
 <div class="notes">
-  <p><b>How to read it.</b> P(harmful) ≥ 0.50 is labelled harmful. The ArGuard model was trained on prompts sent to an LLM (unsafe vs. safe); the OSACT 2022 model on tweets (offensive vs. not offensive). A plain greeting flagged by the ArGuard model shows the safe-MSA shortcut; disagreement between the two models shows the label-definition shift (RQ1). Changes under the perturbed rows show robustness (RQ2).</p>
-  <p><b>What runs here.</b> Everything runs in your browser; no text is sent anywhere. Model weights were exported from the paper's main configuration (word 1–2 grams + char_wb 2–5 grams on text_norm, C = 100 for ArGuard and C = 3 for OSACT 2022). Checked against the Python demo on 307 texts: identical cleaned and perturbed texts, probabilities equal to 6 decimal places.</p>
+  <p>P(harmful) ≥ 0.50 is labelled harmful. ArGuard: unsafe vs. safe prompts to an LLM. OSACT 2022: offensive vs. not offensive tweets. The text is scored in the browser and is not sent anywhere.</p>
 </div>
 </main>
 
